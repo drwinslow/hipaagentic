@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Generated compliance output
+# These may contain organization-specific vendor and infrastructure detail.
+# Review before committing any generated artifact.
+outputs/
+*-data-flow-map.md
+*-readiness-report.md
+*-baa-checklist.md
+
+# Never commit a private vendor registry
+vendor-baa-registry.md
+references/vendor-baa-registry.md
