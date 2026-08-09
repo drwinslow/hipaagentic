@@ -11,9 +11,26 @@ Privacy Rule that compromises the security or privacy of the PHI. An impermissib
 disclosure is presumed to be a breach unless you demonstrate a low probability that the PHI was
 compromised, using the risk assessment below.
 
-Secured PHI is out of scope. PHI encrypted to the HHS standard is considered secured, so its
-exposure is generally not a reportable breach. This is the practical reason to encrypt ePHI at
-rest and in transit.
+Secured PHI is out of scope, but the safe harbor is narrower than "we encrypt". PHI counts as
+secured only when both conditions hold:
+
+1. What was actually acquired or accessed was ciphertext encrypted to the HHS standard, and
+2. the decryption key or confidential process was not itself breached.
+
+Both must be true. Encrypted at rest describes storage, not the state of the data at the moment
+of the incident. These common cases fail the test and remain full breaches:
+
+- Stolen or misused credentials used to read records through the application. The database
+  decrypts for an authorized caller, so what the attacker acquired was plaintext.
+- A compromise that takes the key or the key store along with the data.
+- An authorized session, an export, a report, or an API response that returns decrypted PHI.
+- A misconfigured bucket or endpoint serving decrypted content.
+
+Encryption is still the strongest lever available, and it is the practical reason to encrypt
+ePHI at rest and in transit with keys held separately. But never close a breach analysis on the
+existence of encryption alone. Establish what was actually acquired and whether the key held.
+If either is unclear, the presumption of breach stands and the four-factor assessment below
+runs.
 
 ## The Four-Factor Risk Assessment
 
@@ -55,8 +72,11 @@ no later than 60 days after discovery, so the covered entity can meet its own ob
 
 ## Builder Implications
 
-- Encryption is the strongest lever. Secured PHI keeps most incidents out of the reportable
-  category entirely.
+- Encryption is the strongest lever, but only against the incidents where ciphertext is what
+  leaves and the key stays behind. Store keys separately from the data and scope access to them
+  narrowly, or the safe harbor is unavailable when you need it.
+- Design so you can prove what was acquired. Credential theft and authorized-session abuse are
+  the common paths, and encryption at rest does nothing for either.
 - Keep an append-only audit log so factor three, whether PHI was actually acquired or viewed,
   can be answered with evidence rather than a guess.
 - Maintain a breach and incident log with dates of discovery, because every timeline runs from
@@ -68,7 +88,8 @@ no later than 60 days after discovery, so the covered entity can meet its own ob
 
 ## Builder Checklist
 
-- ePHI encrypted at rest and in transit to reduce reportable exposure.
+- ePHI encrypted at rest and in transit, with keys stored separately and access to them scoped,
+  so the safe harbor is actually available.
 - Append-only audit log capable of showing whether PHI was viewed or acquired.
 - Breach and incident log with discovery dates.
 - Written incident response procedure including the four-factor assessment.

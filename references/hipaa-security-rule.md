@@ -7,9 +7,22 @@ specifications that are either required or addressable. Not legal advice.
 ## Required vs Addressable
 
 Required specifications must be implemented. Addressable specifications are not optional in the
-casual sense. Addressable means you must implement the specification if it is reasonable and
-appropriate, and if you do not, you must document why and implement an equivalent alternative.
-Treat addressable as "implement or justify in writing", never as "skip".
+casual sense, but they are not a blanket obligation to substitute something either.
+
+Assess each addressable specification against your environment, size, and risk. Three outcomes
+are lawful:
+
+1. It is reasonable and appropriate. Implement it.
+2. It is not reasonable and appropriate, but an equivalent alternative is. Document why the
+   specification does not fit, then implement the alternative.
+3. Neither the specification nor an alternative is reasonable and appropriate, and the
+   underlying standard is already satisfied by other means. Document that reasoning and
+   implement neither.
+
+The third outcome is real but narrow, and it is the one most often claimed without support.
+Every outcome requires a written, dated rationale tied to your risk analysis, and the standard
+above the specification must still be met. Treat addressable as "assess, decide, and write down
+why", never as "skip".
 
 ## Administrative Safeguards
 
@@ -57,9 +70,23 @@ The controls a builder implements in code and configuration.
 ## Encryption
 
 Encryption is addressable in the rule, but treat it as expected for any modern build. Encrypt
-ePHI at rest and in transit. Encryption also matters for breach notification: PHI encrypted to
-the HHS standard is considered secured, and its exposure is generally not a reportable breach.
-Manage keys deliberately, rotate on a schedule, and log rotations as evidence.
+ePHI at rest and in transit.
+
+Encryption also matters for breach notification, with a condition that is easy to miss. PHI is
+secured, and its exposure outside the reportable category, only when both of these hold:
+
+- What was actually acquired was ciphertext meeting the HHS standard, and
+- the decryption key or confidential process was not itself compromised.
+
+Encrypted at rest is not the same as secured at the moment of the incident. An attacker using
+stolen application credentials reads plaintext through the application, because the database
+decrypts for authorized callers. A stolen laptop holding both an encrypted volume and its key
+fails the second condition. In each case the safe harbor does not apply and the four-factor
+risk assessment in hipaa-breach-notification.md still runs.
+
+Manage keys deliberately: store them separately from the data they protect, scope access to
+them narrowly, rotate on a schedule, and log rotations as evidence. Key separation is what
+makes the safe harbor available at all.
 
 ## Builder Mapping
 

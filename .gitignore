@@ -20,12 +20,23 @@ yarn-error.log*
 credentials.json
 
 # Generated compliance output
-# These may contain organization-specific vendor and infrastructure detail.
+# These name your vendors, your topology, and your unremediated control gaps.
 # Review before committing any generated artifact.
+#
+# Note: this file protects the skill directory only. It has no effect on the
+# application repository you generate documents into. Copy these patterns there,
+# and verify with: git check-ignore -v <path>
 outputs/
+data-flow-map.md
+readiness-report.md
+readiness-summary.md
+baa-checklist.md
+vendor-baa-gap-checklist.md
 *-data-flow-map.md
 *-readiness-report.md
+*-readiness-summary.md
 *-baa-checklist.md
+*-baa-gap-checklist.md
 
 # Never commit a private vendor registry
 vendor-baa-registry.md

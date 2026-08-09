@@ -46,28 +46,49 @@ Describe the path in order. One line per hop.
 
 The core of the map. One row per movement of an identifier.
 
-| Hop | From | To | Identifiers | Transport | Control | BAA in place |
-|---|---|---|---|---|---|---|
-| 1 | [SURFACE] | [SERVER_FUNCTION] | demographics | TLS | auth, input validation | n/a |
-| 2 | [SERVER_FUNCTION] | [DATABASE] | demographics, clinical | internal | encryption at rest, access control | n/a |
-| 3 | [SERVER_FUNCTION] | [VENDOR] | [data class] | TLS | scoped credential | Yes or No |
-| 4 | [SERVER_FUNCTION] | [LLM] | stripped or [data class] | TLS | identifier stripping | Yes or No |
+Record the legal basis for every hop that leaves your systems, in its own column, separate from
+BAA status. A hop with a BAA and no permitted purpose is still a gap. Use TPO for treatment,
+payment, or health care operations; name the specific exception; or record the authorization.
+Internal hops inside your own systems are uses rather than disclosures, so mark them `internal
+use` and keep minimum necessary in view.
+
+| Hop | From | To | Identifiers | Transport | Control | Legal basis | BAA in place |
+|---|---|---|---|---|---|---|---|
+| 1 | [SURFACE] | [SERVER_FUNCTION] | demographics | TLS | auth, input validation | internal use | n/a |
+| 2 | [SERVER_FUNCTION] | [DATABASE] | demographics, clinical | internal | encryption at rest, access control | internal use | n/a |
+| 3 | [SERVER_FUNCTION] | [VENDOR] | [data class] | TLS | scoped credential | TPO or authorization | Yes or No |
+| 4 | [SERVER_FUNCTION] | [LLM] | [data class] or validated de-identified | TLS | minimum necessary, validated de-identification | TPO or authorization | Yes or No |
 
 ## 6. External Vendors
 
 Every vendor that touches PHI. Cross-reference the vendor BAA checklist.
 
-| Vendor | Data class touched | Business associate | BAA on file | Gap |
-|---|---|---|---|---|
-| [VENDOR] | [data class] | Yes | Yes with date | none |
+| Vendor | Data class touched | Business associate | Legal basis | BAA on file | Gap |
+|---|---|---|---|---|---|
+| [VENDOR] | [data class] | Yes | TPO or authorization | Yes with date | none |
 
 ## 7. LLM Touchpoints
 
-Every point where data reaches a model.
+Every point where data reaches a model. "Stripped" is not a status. Record the de-identification
+method and whether it was validated, because partial scrubbing leaves the payload as PHI and
+keeps every BAA and permitted-purpose obligation in force.
 
-| Touchpoint | Data sent | Stripped | Provider BAA | Retention term |
-|---|---|---|---|---|
-| [FEATURE] | [data class or stripped] | Yes or No | Yes or No | zero or limited |
+| Touchpoint | Data sent | De-identification method | Validated | Legal basis | Provider BAA covers this service and use | Retention and training terms |
+|---|---|---|---|---|---|---|
+| [FEATURE] | [data class] | Safe Harbor, Expert Determination, partial, or none | Yes with date, or No | TPO or authorization | Yes or No | zero or limited, no training |
+
+De-identification method values:
+
+- `Safe Harbor`: all 18 identifiers removed, with no actual knowledge that the remainder could
+  identify the person. Free-text clinical narratives rarely qualify.
+- `Expert Determination`: a qualified statistician documented that re-identification risk is
+  very small. Record the date and where the determination lives.
+- `partial`: some identifiers removed. This is still PHI. Treat the hop as a PHI disclosure.
+- `none`: full PHI reaches the model.
+
+Only `Safe Harbor` or `Expert Determination` with `Validated: Yes` takes a touchpoint out of
+PHI scope. Everything else needs a BAA reaching that specific service and use, a permitted
+purpose, and minimum-necessary payload.
 
 ## 8. Gaps
 

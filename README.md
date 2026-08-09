@@ -63,8 +63,14 @@ one file, and out of the flow logic, keeps HIPAAgentic portable across projects.
 - It is not a SOC 2 certification, a SOC 2 report, or a badge you may display. SOC 2 coverage
   here is readiness and gap analysis only. A SOC 2 report is issued by a licensed CPA firm after
   an audit.
-- It does not store, transmit, or generate real PHI. Every example and template uses
-  placeholders.
+- It does not store real PHI, and it never puts real PHI into a generated artifact. Every
+  example and template uses placeholders.
+- It is not a PHI-safe channel, and it cannot make one. HIPAAgentic instructs the assistant to
+  refuse PHI on intake and to ask for schemas, field names, and synthetic samples instead. That
+  is an instruction, not an enforced control. Anything you paste into the conversation, or any
+  file you point the assistant at, still reaches whichever model provider you have configured.
+  Redact before you share, and satisfy yourself that the provider path is covered. That
+  determination is yours, not this skill's.
 
 ## Contents
 
