@@ -1,6 +1,11 @@
 <p align="center">
-  <img src="assets/HIPAAgentic_logo.png" alt="HIPAAgentic" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/HIPAAgentic-Horizontal-On-Dark.svg">
+    <img src="assets/HIPAAgentic-Horizontal-On-Light.svg" alt="HIPAAgentic" width="360">
+  </picture>
 </p>
+
+**HIPAAgentic for practices:** a security team for dental and medical practices. [hipaagentic.com](https://hipaagentic.com)
 
 # HIPAAgentic
 
@@ -72,6 +77,30 @@ one file, and out of the flow logic, keeps HIPAAgentic portable across projects.
   Redact before you share, and satisfy yourself that the provider path is covered. That
   determination is yours, not this skill's.
 
+## HIPAAgentic for practices
+
+This repository is the free HIPAAgentic skill for teams building healthcare software.
+HIPAAgentic is also a security team for dental and medical practices, at
+[hipaagentic.com](https://hipaagentic.com).
+
+Rook, the lead security agent, works with six specialists:
+
+- Relay: email and public review replies
+- Latch: web and workforce access
+- Trace: AI tool permissions and practice software activity, such as Open Dental or your EHR
+- Ledger: practice ledger and transaction activity
+- Gauge: HIPAA readiness checks and supporting records
+- Cloak: PHI in documents and messages being shared, with masking in the browser
+
+When a rule flags a risk, Rook brings the practice the evidence and a next step to review.
+The practice decides.
+
+- [Take the free HIPAA check](https://app.hipaagentic.com/check)
+- [Search the Healthcare BAA Directory](https://hipaagentic.com/baa-directory)
+
+HIPAAgentic for practices is a separate hosted service. It is not part of this repository
+or its MIT license.
+
 ## Contents
 
 ```
@@ -81,7 +110,11 @@ hipaagentic/
   LICENSE                           MIT
   .gitignore
   assets/
-    HIPAAgentic_logo.png
+    HIPAAgentic-Horizontal-On-Light.svg
+    HIPAAgentic-Horizontal-On-Dark.svg
+    HIPAAgentic-Horizontal-On-Light.png
+    HIPAAgentic-Horizontal-On-Dark.png
+    social-preview.png
   references/
     phi-identifiers.md              the 18 HIPAA identifiers
     hipaa-privacy-rule.md
